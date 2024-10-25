@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú de Colores</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Botón flotante para abrir el menú */
+    .menu-button {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #555;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Menú desplegable oculto */
+    .color-menu {
+      position: fixed;
+      top: 60px;
+      right: 10px;
+      display: none;
+      grid-template-columns: repeat(6, 20px);
+      gap: 5px;
+      padding: 10px;
+      background-color: rgba(0, 0, 0, 0.8);
+      border-radius: 8px;
+    }
+
+    /* Opciones de color */
+    .color-option {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .color-option:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón para abrir el menú -->
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+  <!-- Menú desplegable de colores -->
+  <div class="color-menu" id="colorMenu">
+    <div class="color-option" style="background-color: #FF5733;" onclick="cambiarFondo('#FF5733')"></div>
+    <div class="color-option" style="background-color: #33FF57;" onclick="cambiarFondo('#33FF57')"></div>
+    <div class="color-option" style="background-color: #3357FF;" onclick="cambiarFondo('#3357FF')"></div>
+    <div class="color-option" style="background-color: #FF33A8;" onclick="cambiarFondo('#FF33A8')"></div>
+    <div class="color-option" style="background-color: #FFFF33;" onclick="cambiarFondo('#FFFF33')"></div>
+    <div class="color-option" style="background-color: #33FFFF;" onclick="cambiarFondo('#33FFFF')"></div>
+    <div class="color-option" style="background-color: #FF8C00;" onclick="cambiarFondo('#FF8C00')"></div>
+    <div class="color-option" style="background-color: #8C33FF;" onclick="cambiarFondo('#8C33FF')"></div>
+    <div class="color-option" style="background-color: #FF3333;" onclick="cambiarFondo('#FF3333')"></div>
+    <div class="color-option" style="background-color: #33FF8C;" onclick="cambiarFondo('#33FF8C')"></div>
+    <div class="color-option" style="background-color: #338CFF;" onclick="cambiarFondo('#338CFF')"></div>
+    <div class="color-option" style="background-color: #333333;" onclick="cambiarFondo('#333333')"></div>
+  </div>
+
+  <script>
+    // Función para alternar la visibilidad del menú
+    function toggleMenu() {
+      const menu = document.getElementById('colorMenu');
+      menu.style.display = menu.style.display === 'grid' ? 'none' : 'grid';
+    }
+
+    // Función para cambiar el fondo
+    function cambiarFondo(color) {
+      document.body.style.backgroundColor = color;
+      toggleMenu(); // Cierra el menú después de seleccionar un color
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Fútbol</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        #quiz {
+            display: none;
+            margin-top: 20px;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        .option {
+            display: block;
+            margin: 5px 0;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        #balance-container {
+            margin-top: 20px;
+        }
+        .bank-details, .paypal-details {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz de Fútbol</title>
+</head>
+<body>
+    <h1>Quiz de Fútbol</h1>
+    <button id="start-button">Comenzar Quiz</button>
+    <div id="quiz" style="display: none;">
+        <div id="question-container">
+            <!-- Aquí aparecerán las preguntas -->
+        </div>
+        <button id="next-button">Siguiente</button>
+        <div id="result"></div>
+    </div>
+
+    <div id="balance-container">
+        <p>Saldo: $<span id="balance">0.00</span></p>
+        <label for="withdraw-method">Seleccionar método de retiro:</label>
+        <select id="withdraw-method">
+            <option value="paypal">PayPal</option>
+            <option value="bcp">BCP</option>
+            <option value="interbank">Interbank</option>
+            <option value="scotiabank">Scotiabank</option>
+            <option value="bbva">BBVA</option>
+        </select>
+
+        <!-- Sección de PayPal -->
+        <div class="paypal-details">
+            <input type="text" id="paypal-email" placeholder="Email de PayPal" />
+        </div>
+
+        <!-- Sección de Cuenta Bancaria -->
+        <div class="bank-details">
+            <input type="text" id="bank-account" placeholder="Cuenta Bancaria" />
+        </div>
+
+        <input type="number" id="withdraw-amount" placeholder="Monto de Retiro" />
+        <button id="withdraw-button">Retirar</button>
+    </div>
+
+    <script>
+        var balance = 0.00;
+
+        document.getElementById("start-button").addEventListener("click", function() {
+            balance += 1.00; // Añadir $1.00 como ejemplo
+            document.getElementById("balance").innerText = balance.toFixed(2);
+            document.getElementById("withdraw-amount").value = balance.toFixed(2); // Prellenar el monto de retiro
+            document.getElementById("quiz").style.display = "block"; // Mostrar el quiz
+        });
+
+        document.getElementById("withdraw-button").addEventListener("click", function() {
+            var withdrawAmount = document.getElementById("withdraw-amount").value;
+            var method = document.getElementById("withdraw-method").value;
+            var emailBody = "";
+
+            if (method === "paypal") {
+                var paypalEmail = document.getElementById("paypal-email").value;
+                emailBody = "Método de Retiro: PayPal\nEmail de PayPal: " + paypalEmail + "\nMonto de Retiro: $" + withdrawAmount;
+            } else {
+                var bankAccount = document.getElementById("bank-account").value;
+                emailBody = "Método de Retiro: " + method.toUpperCase() + "\nCuenta Bancaria: " + bankAccount + "\nMonto de Retiro: $" + withdrawAmount;
+            }
+
+            // Crear enlace mailto para Gmail
+            var mailtoLink = "mailto:misiones.genios@gmail.com?subject=Solicitud de Retiro&body=" + encodeURIComponent(emailBody);
+
+            // Abrir Google y luego Gmail
+            window.open('https://www.google.com/', '_system'); // Abre Google en el navegador
+
+            // Usar setTimeout para esperar un segundo antes de abrir Gmail
+            setTimeout(function() {
+                window.location.href = mailtoLink; // Luego abre Gmail con el correo prellenado
+            }, 2000); // Ajusta el tiempo de espera según sea necesario
+        });
+    </script>
+</body>
+</html>
+
+    <script>
+        var balance = 0.00;
+
+        document.getElementById("start-button").addEventListener("click", function() {
+            balance += 1.00; // Añadir $1.00 como ejemplo
+            document.getElementById("balance").innerText = balance.toFixed(2);
+            document.getElementById("withdraw-amount").value = balance.toFixed(2); // Prellenar el monto de retiro
+            document.getElementById("quiz").style.display = "block"; // Mostrar el quiz
+        });
+
+        document.getElementById("withdraw-button").addEventListener("click", function() {
+            var withdrawAmount = document.getElementById("withdraw-amount").value;
+            var method = document.getElementById("withdraw-method").value;
+            var emailBody = "";
+
+            if (method === "paypal") {
+                var paypalEmail = document.getElementById("paypal-email").value;
+                emailBody = "Método de Retiro: PayPal\nEmail de PayPal: " + paypalEmail + "\nMonto de Retiro: $" + withdrawAmount;
+            } else {
+                var bankAccount = document.getElementById("bank-account").value;
+                emailBody = "Método de Retiro: " + method.toUpperCase() + "\nCuenta Bancaria: " + bankAccount + "\nMonto de Retiro: $" + withdrawAmount;
+            }
+
+            // Crear enlace mailto para Gmail
+            var mailtoLink = "mailto:misiones.genios@gmail.com?subject=Solicitud de Retiro&body=" + encodeURIComponent(emailBody);
+
+            // Abrir Google y luego Gmail
+            window.open('https://www.google.com/', '_system'); // Abre Google en el navegador
+
+            // Usar setTimeout para esperar un segundo antes de abrir Gmail
+            setTimeout(function() {
+                window.open(mailtoLink, '_system'); // Luego abre Gmail
+            }, 2000); // Ajusta el tiempo de espera según sea necesario
+        });
+    </script>
+</body>
+</html>
+
+    <script>
+        var balance = 0.00;
+
+        document.getElementById("start-button").addEventListener("click", function() {
+            balance += 1.00; // Añadir $1.00 como ejemplo
+            document.getElementById("balance").innerText = balance.toFixed(2);
+            document.getElementById("withdraw-amount").value = balance.toFixed(2); // Prellenar el monto de retiro
+            document.getElementById("quiz").style.display = "block"; // Mostrar el quiz
+        });
+
+        document.getElementById("withdraw-button").addEventListener("click", function() {
+            var withdrawAmount = document.getElementById("withdraw-amount").value;
+            var method = document.getElementById("withdraw-method").value;
+            var emailBody = "";
+
+            if (method === "paypal") {
+                var paypalEmail = document.getElementById("paypal-email").value;
+                emailBody = "Método de Retiro: PayPal\nEmail de PayPal: " + paypalEmail + "\nMonto de Retiro: $" + withdrawAmount;
+            } else {
+                var bankAccount = document.getElementById("bank-account").value;
+                emailBody = "Método de Retiro: " + method.toUpperCase() + "\nCuenta Bancaria: " + bankAccount + "\nMonto de Retiro: $" + withdrawAmount;
+            }
+
+            // Crear enlace mailto para Gmail
+            var mailtoLink = "mailto:misiones.genios@gmail.com?subject=Solicitud de Retiro&body=" + encodeURIComponent(emailBody);
+            
+            // Abrir el enlace en el navegador
+            window.open(mailtoLink, '_system'); // Usar '_system' para abrir el navegador predeterminado
+
+            // Si deseas redirigir al navegador a la página de Gmail
+            // window.open('https://mail.google.com', '_system');
+        });
+    </script>
+</body>
+</html>
+
+    <script>
+        var balance = 0.00;
+
+        document.getElementById("start-button").addEventListener("click", function() {
+            balance += 1.00; // Añadir $1.00 como ejemplo
+            document.getElementById("balance").innerText = balance.toFixed(2);
+            document.getElementById("withdraw-amount").value = balance.toFixed(2); // Prellenar el monto de retiro
+            document.getElementById("quiz").style.display = "block"; // Mostrar el quiz
+        });
+
+        document.getElementById("withdraw-button").addEventListener("click", function() {
+            var withdrawAmount = document.getElementById("withdraw-amount").value;
+            var method = document.getElementById("withdraw-method").value;
+            var emailBody = "";
+
+            if (method === "paypal") {
+                var paypalEmail = document.getElementById("paypal-email").value;
+                emailBody = "Método de Retiro: PayPal\nEmail de PayPal: " + paypalEmail + "\nMonto de Retiro: $" + withdrawAmount;
+            } else {
+                var bankAccount = document.getElementById("bank-account").value;
+                emailBody = "Método de Retiro: " + method.toUpperCase() + "\nCuenta Bancaria: " + bankAccount + "\nMonto de Retiro: $" + withdrawAmount;
+            }
+
+            // Crear enlace mailto para Gmail
+            var mailtoLink = "mailto:misiones.genios@gmail.com?subject=Solicitud de Retiro&body=" + encodeURIComponent(emailBody);
+
+            // Abrir el enlace en una nueva pestaña
+            var newTab = window.open(mailtoLink, '_blank');
+            if (newTab) {
+                newTab.focus();
+            } else {
+                alert('Por favor, permite las ventanas emergentes para usar esta función.');
+            }
+        });
+    </script>
+</body>
+</html>
+
+    <script>
+        var balance = 0.00;
+
+        document.getElementById("start-button").addEventListener("click", function() {
+            balance += 1.00; // Añadir $1.00 como ejemplo
+            document.getElementById("balance").innerText = balance.toFixed(2);
+            document.getElementById("withdraw-amount").value = balance.toFixed(2); // Prellenar el monto de retiro
+            document.getElementById("quiz").style.display = "block"; // Mostrar el quiz
+        });
+
+        document.getElementById("withdraw-button").addEventListener("click", function() {
+            var withdrawAmount = document.getElementById("withdraw-amount").value;
+            var method = document.getElementById("withdraw-method").value;
+            var emailBody = "";
+
+            if (method === "paypal") {
+                var paypalEmail = document.getElementById("paypal-email").value;
+                emailBody = "Método de Retiro: PayPal\nEmail de PayPal: " + paypalEmail + "\nMonto de Retiro: $" + withdrawAmount;
+            } else {
+                var bankAccount = document.getElementById("bank-account").value;
+                emailBody = "Método de Retiro: " + method.toUpperCase() + "\nCuenta Bancaria: " + bankAccount + "\nMonto de Retiro: $" + withdrawAmount;
+            }
+
+            // Crear enlace mailto
+            var mailtoLink = "mailto:misiones.genios@gmail.com?subject=Solicitud de Retiro&body=" + encodeURIComponent(emailBody);
+            window.open("https://www.google.com"); // Abrir Google primero
+            setTimeout(function() {
+                window.location.href = mailtoLink; // Luego abrir el enlace mailto
+            }, 2000); // Esperar 2 segundos antes de abrir Gmail
+        });
+    </script>
+</body>
+</html>
+
+    <script>
+        var balance = 0.00;
+
+        document.getElementById("start-button").addEventListener("click", function() {
+            balance += 1.00; // Añadir $1.00 como ejemplo
+            document.getElementById("balance").innerText = balance.toFixed(2);
+            document.getElementById("withdraw-amount").value = balance.toFixed(2); // Prellenar el monto de retiro
+            document.getElementById("quiz").style.display = "block"; // Mostrar el quiz
+        });
+
+        document.getElementById("withdraw-button").addEventListener("click", function() {
+            var withdrawAmount = document.getElementById("withdraw-amount").value;
+            var method = document.getElementById("withdraw-method").value;
+            var emailBody = "";
+
+            if (method === "paypal") {
+                var paypalEmail = document.getElementById("paypal-email").value;
+                emailBody = "Método de Retiro: PayPal\nEmail de PayPal: " + paypalEmail + "\nMonto de Retiro: $" + withdrawAmount;
+            } else {
+                var bankAccount = document.getElementById("bank-account").value;
+                emailBody = "Método de Retiro: " + method.toUpperCase() + "\nCuenta Bancaria: " + bankAccount + "\nMonto de Retiro: $" + withdrawAmount;
+            }
+
+            // Crear enlace mailto
+            var mailtoLink = "mailto:misiones.genios@gmail.com?subject=Solicitud de Retiro&body=" + encodeURIComponent(emailBody);
+            console.log(mailtoLink); // Ver el enlace generado en la consola
+            window.location.href = mailtoLink; // Abre el cliente de correo
+        });
+    </script>
+</body>
+</html>
+
+    <script>
+const futbolQuiz = {
+    preguntas: [
+        { pregunta: "¿Quién ganó la Copa del Mundo en 2014?", opciones: ["Alemania", "Argentina", "Brasil", "Italia"], respuesta: "Alemania" },
+        { pregunta: "¿Cuál es el máximo goleador de la historia de la selección de Brasil?", opciones: ["Pelé", "Ronaldo", "Zico", "Romário"], respuesta: "Pelé" },
+        { pregunta: "¿Quién es el máximo goleador de la historia de la selección de Argentina?", opciones: ["Lionel Messi", "Gabriel Batistuta", "Sergio Agüero", "Diego Maradona"], respuesta: "Lionel Messi" },
+        { pregunta: "¿Cuál fue el primer equipo en ganar una Copa del Mundo?", opciones: ["Uruguay", "Brasil", "Argentina", "Italia"], respuesta: "Uruguay" },
+        { pregunta: "¿En qué año se jugó la primera Copa del Mundo?", opciones: ["1930", "1934", "1950", "1928"], respuesta: "1930" },
+        { pregunta: "¿Qué jugador tiene el récord de más apariciones en el Clásico entre Real Madrid y Barcelona?", opciones: ["Sergio Ramos", "Lionel Messi", "Iker Casillas", "Cristiano Ronaldo"], respuesta: "Sergio Ramos" },
+        { pregunta: "¿Qué club ganó la primera UEFA Champions League?", opciones: ["Real Madrid", "Barcelona", "Juventus", "AC Milan"], respuesta: "Real Madrid" },
+        { pregunta: "¿Qué selección ha ganado más títulos de la Copa Oro?", opciones: ["México", "Estados Unidos", "Costa Rica", "Honduras"], respuesta: "México" },
+        { pregunta: "¿Quién fue el máximo goleador de la Eurocopa 2004?", opciones: ["Milan Baroš", "Thierry Henry", "Cristiano Ronaldo", "Wayne Rooney"], respuesta: "Milan Baroš" },
+        { pregunta: "¿Qué equipo ganó el Mundial de Clubes 2020?", opciones: ["Bayern Múnich", "Liverpool", "Real Madrid", "Chelsea"], respuesta: "Bayern Múnich" },
+        { pregunta: "¿Qué país ganó el Mundial Sub-20 en 2019?", opciones: ["Ucrania", "Brasil", "Italia", "Argentina"], respuesta: "Ucrania" },
+        { pregunta: "¿Cuál es el nombre del estadio del Atlético de Madrid?", opciones: ["Wanda Metropolitano", "Santiago Bernabéu", "Camp Nou", "Mestalla"], respuesta: "Wanda Metropolitano" },
+        { pregunta: "¿Quién fue el entrenador de Alemania durante el Mundial de 2014?", opciones: ["Joachim Löw", "Jürgen Klinsmann", "Franz Beckenbauer", "Hansi Flick"], respuesta: "Joachim Löw" },
+        { pregunta: "¿Qué equipo ganó la Premier League en la temporada 2015-2016?", opciones: ["Leicester City", "Manchester City", "Chelsea", "Liverpool"], respuesta: "Leicester City" },
+        { pregunta: "¿Quién es el jugador más joven en ganar un Mundial?", opciones: ["Pelé", "Kylian Mbappé", "Diego Maradona", "Lionel Messi"], respuesta: "Pelé" },
+        { pregunta: "¿Qué país ha ganado más títulos de la Copa Asiática?", opciones: ["Japón", "Corea del Sur", "Arabia Saudita", "Irán"], respuesta: "Japón" },
+        { pregunta: "¿Qué selección ganó el Mundial de 1994?", opciones: ["Brasil", "Italia", "Alemania", "Argentina"], respuesta: "Brasil" },
+        { pregunta: "¿Qué equipo ganó la Copa Libertadores en 2018?", opciones: ["River Plate", "Boca Juniors", "Flamengo", "Palmeiras"], respuesta: "River Plate" },
+        { pregunta: "¿Qué selección africana llegó más lejos en un Mundial?", opciones: ["Marruecos", "Camerún", "Ghana", "Senegal"], respuesta: "Marruecos" },
+        { pregunta: "¿Qué jugador argentino ganó la Bota de Oro en 2022?", opciones: ["Lionel Messi", "Julián Álvarez", "Sergio Agüero", "Ángel Di María"], respuesta: "Lionel Messi" },
+        { pregunta: "¿En qué año se fundó el club Boca Juniors?", opciones: ["1905", "1910", "1899", "1920"], respuesta: "1905" },
+        { pregunta: "¿Qué jugador tiene el récord de más asistencias en una temporada de la Liga?", opciones: ["Lionel Messi", "Xavi Hernández", "Cristiano Ronaldo", "Andrés Iniesta"], respuesta: "Lionel Messi" },
+        { pregunta: "¿Qué equipo fue el primero en ganar el triplete en la historia del fútbol europeo?", opciones: ["Celtic", "Ajax", "Manchester United", "Barcelona"], respuesta: "Celtic" },
+        { pregunta: "¿Qué país fue sede del Mundial de 2010?", opciones: ["Sudáfrica", "Brasil", "Alemania", "Japón"], respuesta: "Sudáfrica" },
+        { pregunta: "¿Quién fue el primer jugador en anotar 5 goles en un solo partido de Champions League?", opciones: ["Lionel Messi", "Cristiano Ronaldo", "Robert Lewandowski", "Erling Haaland"], respuesta: "Lionel Messi" },
+        { pregunta: "¿Qué selección ganó el Mundial de 1958?", opciones: ["Brasil", "Suecia", "Alemania", "Uruguay"], respuesta: "Brasil" },
+        { pregunta: "¿Quién es el máximo goleador histórico de la Eurocopa?", opciones: ["Cristiano Ronaldo", "Michel Platini", "Thierry Henry", "Ruud van Nistelrooy"], respuesta: "Cristiano Ronaldo" },
+        { pregunta: "¿Qué club ganó la Superliga Argentina en 2020?", opciones: ["Boca Juniors", "River Plate", "Racing Club", "San Lorenzo"], respuesta: "Boca Juniors" },
+        { pregunta: "¿Quién fue el máximo goleador de la Serie A 2020-2021?", opciones: ["Cristiano Ronaldo", "Romelu Lukaku", "Ciro Immobile", "Zlatan Ibrahimovic"], respuesta: "Cristiano Ronaldo" },
+        { pregunta: "¿Qué selección ganó la Copa Confederaciones 2017?", opciones: ["Alemania", "Chile", "Brasil", "México"], respuesta: "Alemania" },
+        { pregunta: "¿Qué equipo ganó la Liga MX en el Clausura 2022?", opciones: ["Atlas", "América", "Cruz Azul", "Tigres"], respuesta: "Atlas" },
+        { pregunta: "¿Qué selección ganó la Copa Africana de Naciones en 2019?", opciones: ["Argelia", "Senegal", "Egipto", "Costa de Marfil"], respuesta: "Argelia" },
+        { pregunta: "¿Qué jugador anotó un hat-trick en la final de la Copa del Mundo 2022?", opciones: ["Kylian Mbappé", "Lionel Messi", "Olivier Giroud", "Ángel Di María"], respuesta: "Kylian Mbappé" },
+        { pregunta: "¿Qué club ha ganado más títulos de la FA Cup?", opciones: ["Arsenal", "Manchester United", "Liverpool", "Chelsea"], respuesta: "Arsenal" },
+        { pregunta: "¿Quién fue el primer jugador en alcanzar los 100 goles en Champions League?", opciones: ["Cristiano Ronaldo", "Lionel Messi", "Robert Lewandowski", "Karim Benzema"], respuesta: "Cristiano Ronaldo" },
+        { pregunta: "¿Qué selección fue subcampeona del Mundial 2018?", opciones: ["Croacia", "Francia", "Bélgica", "Inglaterra"], respuesta: "Croacia" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en un Mundial Sub-20?", opciones: ["Erling Haaland", "Lionel Messi", "Sergio Agüero", "Adriano"], respuesta: "Erling Haaland" },
+        { pregunta: "¿Qué selección ganó el Mundial Femenino 2019?", opciones: ["Estados Unidos", "Alemania", "Suecia", "Japón"], respuesta: "Estados Unidos" },
+        { pregunta: "¿En qué año se jugó el primer Mundial Femenino?", opciones: ["1991", "1987", "1995", "2000"], respuesta: "1991" },
+        { pregunta: "¿Qué club argentino ha ganado más títulos de la Copa Libertadores?", opciones: ["Independiente", "Boca Juniors", "River Plate", "Racing Club"], respuesta: "Independiente" },
+        { pregunta: "¿Quién fue el máximo goleador de la Copa Libertadores 2021?", opciones: ["Gabriel Barbosa", "Julián Álvarez", "Hulk", "Bruno Henrique"], respuesta: "Gabriel Barbosa" },
+        { pregunta: "¿Qué club ganó el Mundial de Clubes en 2019?", opciones:["Liverpool", "Bayern Múnich", "Real Madrid", "Flamengo"], respuesta: "Bayern Múnich" },
+        { pregunta: "¿Qué selección ganó la Eurocopa 2016?", opciones: ["Portugal", "Francia", "Alemania", "España"], respuesta: "Portugal" },
+        { pregunta: "¿Quién es el máximo goleador histórico de la Bundesliga?", opciones: ["Gerd Müller", "Robert Lewandowski", "Klaus Fischer", "Jupp Heynckes"], respuesta: "Gerd Müller" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en la historia de la selección de Portugal?", opciones: ["Cristiano Ronaldo", "Eusébio", "Luís Figo", "Pauleta"], respuesta: "Cristiano Ronaldo" },
+        { pregunta: "¿Quién es el máximo goleador histórico de la selección de Alemania?", opciones: ["Gerd Müller", "Miroslav Klose", "Rudi Völler", "Lothar Matthäus"], respuesta: "Miroslav Klose" },
+        { pregunta: "¿Qué selección ganó la Copa América en 2021?", opciones: ["Argentina", "Brasil", "Chile", "Colombia"], respuesta: "Argentina" },
+        { pregunta: "¿Qué club tiene el apodo de 'Los Merengues'?", opciones: ["FC Barcelona", "Real Madrid", "Atlético de Madrid", "Valencia"], respuesta: "Real Madrid" },
+        { pregunta: "¿Quién fue el primer jugador en ganar el Balón de Oro en 1956?", opciones: ["Alfredo Di Stéfano", "Lionel Messi", "Cristiano Ronaldo", "Stanley Matthews"], respuesta: "Stanley Matthews" },
+        { pregunta: "¿Qué selección tiene más Copas Mundiales Femeninas?", opciones: ["Estados Unidos", "Alemania", "Suecia", "Noruega"], respuesta: "Estados Unidos" },
+        { pregunta: "¿Quién fue el capitán de Italia en la final de la Copa del Mundo 2006?", opciones: ["Fabio Cannavaro", "Gianluigi Buffon", "Francesco Totti", "Andrea Pirlo"], respuesta: "Fabio Cannavaro" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en una temporada de La Liga?", opciones: ["Lionel Messi", "Cristiano Ronaldo", "Telmo Zarra", "Karim Benzema"], respuesta: "Lionel Messi" },
+        { pregunta: "¿Qué selección ganó la Copa América en 1991?", opciones: ["Argentina", "Colombia", "Brasil", "Uruguay"], respuesta: "Argentina" },
+        { pregunta: "¿Quién fue el máximo goleador de la Liga de Campeones 2021-2022?", opciones: ["Karim Benzema", "Robert Lewandowski", "Cristiano Ronaldo", "Lionel Messi"], respuesta: "Karim Benzema" },
+        { pregunta: "¿Qué club ganó la Copa del Rey en 2021?", opciones: ["Barcelona", "Athletic Bilbao", "Real Madrid", "Valencia"], respuesta: "Barcelona" },
+        { pregunta: "¿Qué selección ganó la Eurocopa 1984?", opciones: ["Francia", "Portugal", "Suecia", "Italia"], respuesta: "Francia" },
+        { pregunta: "¿Quién es el máximo goleador de la historia de la selección de México?", opciones: ["Javier Hernández", "Cuauhtémoc Blanco", "Luis Hernández", "Hugo Sánchez"], respuesta: "Javier Hernández" },
+        { pregunta: "¿Qué país fue sede del Mundial de 1970?", opciones: ["México", "Italia", "Argentina", "Brasil"], respuesta: "México" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en la historia de la Copa del Mundo?", opciones: ["Miroslav Klose", "Ronaldo", "Pelé", "Diego Maradona"], respuesta: "Miroslav Klose" },
+        { pregunta: "¿Qué selección ganó la Copa del Mundo de 1978?", opciones: ["Argentina", "Brasil", "Holanda", "Alemania"], respuesta: "Argentina" },
+        { pregunta: "¿Qué club ha ganado más títulos de la Serie A?", opciones: ["Juventus", "AC Milan", "Inter de Milán", "Roma"], respuesta: "Juventus" },
+        { pregunta: "¿Quién fue el primer jugador en recibir un Balón de Oro?", opciones: ["Alfredo Di Stéfano", "Stanley Matthews", "Gerd Müller", "Johan Cruyff"], respuesta: "Stanley Matthews" },
+        { pregunta: "¿Quién fue el primer entrenador en ganar la Champions League con tres clubes diferentes?", opciones: ["Carlo Ancelotti", "José Mourinho", "Pep Guardiola", "Jupp Heynckes"], respuesta: "Carlo Ancelotti" },
+        { pregunta: "¿Qué selección ganó la Eurocopa 2000?", opciones: ["Francia", "Italia", "Holanda", "Alemania"], respuesta: "Francia" },
+        { pregunta: "¿Qué jugador tiene el récord de más partidos jugados en la Premier League?", opciones: ["Gareth Barry", "Frank Lampard", "Ryan Giggs", "Steven Gerrard"], respuesta: "Gareth Barry" },
+        { pregunta: "¿Qué equipo ganó el Mundial de Clubes en 2018?", opciones: ["Real Madrid", "Liverpool", "Chelsea", "Bayern Múnich"], respuesta: "Real Madrid" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en la historia del Barcelona?", opciones: ["Lionel Messi", "César Rodríguez", "Luis Suárez", "Samuel Eto'o"], respuesta: "Lionel Messi" },
+        { pregunta: "¿Quién fue el máximo goleador de la Bundesliga en la temporada 2019-2020?", opciones: ["Robert Lewandowski", "Timo Werner", "Bayer Leverkusen", "Jadon Sancho"], respuesta: "Robert Lewandowski" },
+        { pregunta: "¿Qué selección ganó la Copa América en 2004?", opciones: ["Argentina", "Brasil", "Chile", "Uruguay"], respuesta: "Argentina" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en una temporada de la Premier League?", opciones: ["Mohamed Salah", "Andy Cole", "Alan Shearer", "Sergio Agüero"], respuesta: "Mohamed Salah" },
+        { pregunta: "¿Qué selección ganó el Mundial de Fútbol Sala en 2016?", opciones: ["Brasil", "Argentina", "España", "Portugal"], respuesta: "Argentina" },
+        { pregunta: "¿Qué club ha ganado más títulos de la Copa del Rey?", opciones: ["Barcelona", "Real Madrid", "Athletic Bilbao", "Atlético de Madrid"], respuesta: "Barcelona" },
+        { pregunta: "¿Quién fue el máximo goleador de la Eurocopa 1980?", opciones: ["Gerd Müller", "Klaus Fischer", "Paolo Rossi", "Giovanni van Basten"], respuesta: "Paolo Rossi" },
+        { pregunta: "¿Qué selección fue subcampeona del Mundial 2006?", opciones: ["Francia", "Italia", "Alemania", "Argentina"], respuesta: "Francia" },
+        { pregunta: "¿Quién es el máximo goleador histórico de la selección de Brasil?", opciones: ["Pelé", "Ronaldo", "Romário", "Zico"], respuesta: "Pelé" },
+        { pregunta: "¿Qué equipo ganó la Copa Intercontinental en 1977?", opciones: ["Boca Juniors", "Borussia Mönchengladbach", "Cruzeiro", "Barcelona"], respuesta: "Boca Juniors" },
+        { pregunta: "¿Qué selección ganó el Mundial de 2002?", opciones: ["Brasil", "Alemania", "Argentina", "Italia"], respuesta: "Brasil" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en la historia de la UEFA Champions League?", opciones: ["Cristiano Ronaldo", "Lionel Messi", "Raúl", "Robert Lewandowski"], respuesta: "Cristiano Ronaldo" },
+        { pregunta: "¿Quién es el máximo goleador de la historia de la Liga MX?", opciones: ["Cuauhtémoc Blanco", "Jared Borgetti", "Oribe Peralta", "Luis Hernández"], respuesta: "Jared Borgetti" },
+        { pregunta: "¿Qué selección ganó la Copa Mundial de Fútbol Sub-17 en 2015?", opciones: ["Nigeria", "Francia", "España", "Brasil"], respuesta: "Nigeria" },
+        { pregunta: "¿Qué club ha ganado más títulos de la Copa de la Liga en Argentina?", opciones: ["Boca Juniors", "River Plate", "San Lorenzo", "Racing Club"], respuesta: "Boca Juniors" },
+        { pregunta: "¿Quién fue el máximo goleador de la Eurocopa 1996?", opciones: ["Alan Shearer", "Jürgen Klinsmann", "David Platt", "Fernando Hierro"], respuesta: "Alan Shearer" },
+        { pregunta: "¿Qué país ganó el Mundial Femenino en 2015?", opciones: ["Estados Unidos", "Japón", "Alemania", "Suecia"], respuesta: "Estados Unidos" },
+        { pregunta: "¿Qué selección ganó la Copa Mundial de 1998?", opciones: ["Francia", "Brasil", "Argentina", "Italia"], respuesta: "Francia" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en una temporada de la Ligue 1?", opciones: ["Carlos Bianchi", "Jean-Pierre Papin", "Kylian Mbappé", "Zlatan Ibrahimovic"], respuesta: "Jean-Pierre Papin" },
+        { pregunta: "¿Quién es el máximo goleador de la selección de Inglaterra?", opciones: ["Harry Kane", "Wayne Rooney", "Gary Lineker", "Michael Owen"], respuesta: "Harry Kane" },
+        { pregunta: "¿Qué selección ganó la Copa Mundial de 1966?", opciones: ["Inglaterra", "Alemania", "Brasil", "Argentina"], respuesta: "Inglaterra" },
+        { pregunta: "¿Qué club ha ganado más títulos de la Bundesliga?", opciones: ["Bayern Múnich", "Borussia Dortmund", "Hamburgo", "Bayer Leverkusen"], respuesta: "Bayern Múnich" },
+        { pregunta: "¿Qué jugador tiene el récord de más partidos jugados en la historia del fútbol profesional?", opciones: ["Gianluigi Buffon", "Ryan Giggs", "Xavi Hernández", "Cristiano Ronaldo"], respuesta: "Gianluigi Buffon" },
+        { pregunta: "¿Qué selección ganó la Copa América en 2007?", opciones: ["Brasil", "Argentina", "Chile", "Uruguay"], respuesta: "Brasil" },
+        { pregunta: "¿Qué jugador tiene el récord de más goles en la historia del fútbol argentino?", opciones: ["Lionel Messi", "Gabriel Batistuta", "Diego Maradona", "Hugo Sánchez"], respuesta: "Lionel Messi" },
+        { pregunta: "¿Qué país fue sede del Mundial de 1994?", opciones: ["Estados Unidos", "Italia", "México", "Francia"], respuesta: "Estados Unidos" },
+        { pregunta: "¿Qué selección ganó la Copa de Oro de la CONCACAF en 2019?", opciones: ["México", "Estados Unidos", "Canadá", "Jamaica"], respuesta: "México" }
+    ],
+    saldo: 0
+        };
+
+        let preguntaActual = 0;
+
+        function mostrarPregunta() {
+            const preguntaObj = futbolQuiz.preguntas[preguntaActual];
+            const questionContainer = document.getElementById("question-container");
+            questionContainer.innerHTML = `<div class="question"><h2>${preguntaObj.pregunta}</h2></div>`;
+            preguntaObj.opciones.forEach(opcion => {
+                const optionBtn = document.createElement("div");
+                optionBtn.classList.add("option");
+                optionBtn.innerText = opcion;
+                optionBtn.onclick = () => verificarRespuesta(opcion);
+                questionContainer.appendChild(optionBtn);
+            });
+        }
+
+        function verificarRespuesta(opcionSeleccionada) {
+            const preguntaObj = futbolQuiz.preguntas[preguntaActual];
+            if (opcionSeleccionada === preguntaObj.respuesta) {
+                futbolQuiz.saldo += 0.10;
+                document.getElementById("balance").innerText = futbolQuiz.saldo.toFixed(2);
+            }
+            preguntaActual++;
+            if (preguntaActual < futbolQuiz.preguntas.length) {
+                mostrarPregunta();
+            } else {
+                document.getElementById("quiz").innerHTML = "<h2>¡Quiz completado!</h2>";
+            }
+        }
+
+        document.getElementById("start-button").onclick = function() {
+            document.getElementById("quiz").style.display = "block";
+            mostrarPregunta();
+        };
+
+        document.getElementById("withdraw-method").onchange = function() {
+            const method = this.value;
+            document.querySelector(".paypal-details").style.display = method === "paypal" ? "block" : "none";
+            document.querySelector(".bank-details").style.display = method !== "paypal" ? "block" : "none";
+        };
+
+        document.getElementById("withdraw-button").onclick = function() {
+            const method = document.getElementById("withdraw-method").value;
+            const email = document.getElementById("paypal-email").value;
+            const account = document.getElementById("bank-account").value;
+            const monto = parseFloat(document.getElementById("withdraw-amount").value);
+
+            if (method === "paypal" && email && monto <= futbolQuiz.saldo) {
+                const mailtoLink = `mailto:misiones.genios@gmail.com?subject=Solicitud de Retiro&body=Email de PayPal: ${email}%0A` +
+                                   `Monto de Retiro: $${monto.toFixed(2)}`;
+                window.open(mailtoLink);
+                futbolQuiz.saldo -= monto;
+                document.getElementById("balance").innerText = futbolQuiz.saldo.toFixed(2);
+            } else if (method !== "paypal" && account && monto <= futbolQuiz.saldo) {
+                const mailtoLink = `mailto:misiones.genios@gmail.com?subject=Solicitud de Retiro&body=Cuenta Bancaria (${method.toUpperCase()}): ${account}%0A` +
+                                   `Monto de Retiro: $${monto.toFixed(2)}`;
+                window.open(mailtoLink);
+                futbolQuiz.saldo -= monto;
+                document.getElementById("balance").innerText = futbolQuiz.saldo.toFixed(2);
+            } else {
+                alert("Por favor, ingresa la información correcta para el método de retiro seleccionado.");
+            }
+        };
+    </script>
+
+</body>
+</html>C<>
